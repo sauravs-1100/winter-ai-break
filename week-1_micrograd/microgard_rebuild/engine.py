@@ -56,8 +56,8 @@ class Value:
     def __rsub__(self, other):
         return -(self -other)
     def __rtruediv__(self, other):
-        if self==0:
-            return self/other
+        if other==0:
+            return Value(0,(self,),'**-1')
         return (self/other)**-1
     def backward(self):
         topo=[]

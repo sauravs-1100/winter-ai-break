@@ -41,18 +41,32 @@ def f_exp(xs):
     out=xs[0].exp()
     out.backward()
     return out
-
-
+def f_div(xs):
+    a, b = xs[0], xs[1]
+    out=a/b
+    out.backward()
+    return out    
+def f_pow(xs):
+    out=xs[0]**2
+    out.backward()
+    return out  
 xs=[Value(2),Value(3)]       
 numerical_grad(f_mul,xs.copy(),0)
 numerical_grad(f_mul,xs.copy(),1)
+numerical_grad(f_div,xs.copy(),0)
+numerical_grad(f_div,xs.copy(),1)
 numerical_grad(f_add,xs.copy(),0)
 numerical_grad(f_add,xs.copy(),1)
 numerical_grad(f_tanh,[xs[0]].copy(),0)
 numerical_grad(f_exp,[xs[0]].copy(),0)
+numerical_grad(f_pow,[xs[0]].copy(),0)
+
 
 
 
 a=Value(1)
 print(2-a)
 print(2/a)
+print(0/a)
+assert 0/a
+assert 8/a
