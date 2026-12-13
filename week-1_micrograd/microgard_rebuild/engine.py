@@ -53,6 +53,10 @@ class Value:
         return self+(-other)
     def __truediv__(self, other):
         return self*(other**-1)
+    def __rsub__(self, other):
+        return -(self -other)
+    def __rtruediv__(self, other):
+        return (self/other)**-1
     def backward(self):
         topo=[]
         visited=set()
