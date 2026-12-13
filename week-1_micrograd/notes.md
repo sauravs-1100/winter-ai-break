@@ -32,3 +32,11 @@ I thought it will be handled by __radd__ but then I realised that first to go to
 5. Forgot setting zero gradient before every checking.
 
 6. In pow I added to the power also a child but it is a float/int quantity. Then I corrected it.
+
+## Learning-rate experiment
+
+1. 0.001 - More time taken to reach 0.01.For e.g., it took like 3.8k run.
+
+2. 0.05 - It takes less time to reach 0.01
+
+3. 1- It doesn't reaches the value(never). As this is a big change, the data produced is small and in the range (-1,1). So, updating by 1 will change the value significantly and changes the sign.

@@ -11,13 +11,15 @@ n=MLP(3,[4,4,1])
 yout=[n(x) for x in xs]
 loss=sum([(youti-Value(ysi))**2 for youti,ysi in zip(yout,ys)])
 print(loss)
-
-for j in range(20):
+no=0
+while loss.data>0.01:
     yout=[n(x) for x in xs]
     loss=sum([(youti-Value(ysi))**2 for youti,ysi in zip(yout,ys)])
-    print(loss)
     n.zero_gradient()
     loss.backward()
     for p in n.parameters():
-        p.data+= -0.01 * p.grad
-    
+        p.data+= -0.1 * p.grad
+    no+=1
+    if no%10==0:
+        print(loss)
+print(no)
