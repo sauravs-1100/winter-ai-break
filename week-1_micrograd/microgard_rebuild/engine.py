@@ -26,4 +26,18 @@ class Value:
         return out       
     def __rmul__(self, other):
         return self*other
+    def backward(self):
+        topo=[]
+        visited=set()
+        def build_topo(v):
+            if v not in visited:
+                visited.add(v)
+                for child in v._prec:
+                    build_topo(child)
+                topo.append(v)
+        self.grad=1
+        for i in reversed(topo):
+            i._backward()
+
+
     
