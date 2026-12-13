@@ -1,9 +1,9 @@
 import math
 class Value:
-    def __init__(self,data,_childrem,_op):
+    def __init__(self,data,_children=(),_op=''):
         self.data=data
         self.grad=0
-        self._prev=_childrem
+        self._prev=_children
         self._op=_op
         self._backward=lambda:None
     def __repr__(self):
@@ -12,8 +12,8 @@ class Value:
         other=other if isinstance(other,Value) else Value(other)
         out=Value(self.data+other.data,(self,other),'+')
         def _backward():
-            self.grad=1*out.grad
-            other.grad=1*out.grad
+            self.grad+=1*out.grad
+            other.grad+=1*out.grad
         out._backward=_backward
         return out
     def __radd__(self, other):
@@ -22,19 +22,33 @@ class Value:
         other=other if isinstance(other,Value) else Value(other)
         out=Value(self.data*other.data,(self,other),'*')
         def _backward():
-            self.grad=other.data*out.grad
-            other.grad=self.data*out.grad
+            self.grad+=other.data*out.grad
+            other.grad+=self.data*out.grad
         out._backward=_backward
         return out
-    def __rmull__(self, other):
+    def __rmul__(self, other):
         return self*other
+    def __neg__(self):
+        return self*-1
+    def __sub__(self, other):
+        return self +(-other)
+    def __rsub__(self, other):
+        return -(self-other)
     def tanh(self):
         n=math.exp(2*self.data)
         out=Value((n-1)/(n+1),(self,),'tanh')
         def _backward():
-            self.grad=(1-out.data**2)*out.grad
+            self.grad+=(1-out.data**2)*out.grad
         out._backward=_backward
         return out
+    def __pow__(self, other):
+        assert isinstance(other,(float,int))
+        out=Value(self.data**other,(self,),f'**{other}')
+        def _backward():
+            self.grad+=other*(self.data**(other-1))*out.grad
+        out._backward=_backward
+        return out
+    
     def backward(self):
         topo=[]
         visited=set()
@@ -42,7 +56,7 @@ class Value:
             if v not in visited:
                 visited.add(v)
                 for child in v._prev:
-                    build_topo(v)
+                    build_topo(child)
                 topo.append(v)
         self.grad=1
         build_topo(self)
