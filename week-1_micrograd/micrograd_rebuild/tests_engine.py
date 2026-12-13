@@ -68,5 +68,5 @@ a=Value(1)
 print(2-a)
 print(2/a)
 print(0/a)
-assert 0/a
-assert 8/a
+assert (0/a).data==0
+assert (8/a).data==8
