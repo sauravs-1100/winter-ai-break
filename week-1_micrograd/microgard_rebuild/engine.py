@@ -1,3 +1,4 @@
+import math
 class Value:
     def __init__(self,data,_children=(),_op=''):
         self.data=data
@@ -38,6 +39,26 @@ class Value:
         self.grad=1
         for i in reversed(topo):
             i._backward()
+    def tanh(self):
+        out=Value((math.exp(2*self.data)-1)/(math.exp(2*self.data)+1),(self,),'tanh')
+        def _backward(self):
+            self.grad=(1-out.data**2)*out.grad
+        self._backward=_backward
+        return out
+    def exp(self):
+        out=Value(math.exp(self.data),(self,),'exp')
+        def _backward(self):
+            self.grad=out.data*out.grad
+        self._backward=_backward
+        return out   
+    def __pow__(self, other):
+        assert isinstance(other,(float,int))
+        out=Value(self.data**other,(self,other),f"**{other}")
+        def _backward(self):
+            self.grad=other*(self.data**(other-1))*out.grad
+        self._backward=_backward
+        return out   
+    
 
 
     
