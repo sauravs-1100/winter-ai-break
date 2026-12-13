@@ -56,6 +56,8 @@ class Value:
     def __rsub__(self, other):
         return -(self -other)
     def __rtruediv__(self, other):
+        if self==0:
+            return self/other
         return (self/other)**-1
     def backward(self):
         topo=[]
@@ -70,6 +72,18 @@ class Value:
         self.grad=1
         for i in reversed(topo):
             i._backward()
+    def to_0(self):
+        topo=[]
+        visited=set()
+        def build_topo(v):
+            if v not in visited:
+                visited.add(v)
+                for child in v._prev:
+                    build_topo(child)
+                topo.append(v)
+        build_topo(self)
+        for i in topo:
+            i.grad=0
 
     
 
