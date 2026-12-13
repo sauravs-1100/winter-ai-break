@@ -58,6 +58,12 @@ class Value:
             self.grad=other*(self.data**(other-1))*out.grad
         self._backward=_backward
         return out   
+    def __neg__(self):
+        return self*-1
+    def __sub__(self, other):
+        return self+(-other)
+    def __truediv__(self, other):
+        return self*(other**-1)
     
 
 
