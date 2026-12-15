@@ -23,30 +23,3 @@ for i,j in zip(yout,ys):
     if (i*j).data>0:
         no+=1
 print(no/100)
-
-import numpy as np
-import matplotlib.pyplot as plt
-
-model = MLPClassifier(hidden_layer_sizes=(16, 16), activation="tanh",
-                      solver="lbfgs", max_iter=2000, random_state=0)
-model.fit(x, y)
-acc = model.score(x, y)
-
-# 3. Grid covering the data, with a margin
-x_min, x_max = x[:, 0].min() - 0.5, x[:, 0].max() + 0.5
-y_min, y_max = x[:, 1].min() - 0.5, x[:, 1].max() + 0.5
-xx, yy = np.meshgrid(np.linspace(x_min, x_max, 25),
-                     np.linspace(y_min, y_max, 25))
-grid = np.c_[xx.ravel(), yy.ravel()]          # 625 points
-
-# 4. Ask the model about every grid point
-preds = model.predict(grid)                   # -1 or +1 for each point
-print("grid points:", len(grid), "| predictions:", len(preds))
-
-# 5. Reshape back into a grid and plot
-Z = preds.reshape(xx.shape)
-plt.contourf(xx, yy, Z > 0, alpha=0.3, cmap="coolwarm")
-plt.scatter(x[:, 0], x[:, 1], c=y, cmap="coolwarm", edgecolors="k")
-plt.title(f"Decision boundary (accuracy {acc:.0%})")
-plt.savefig("moons_boundary_demo.png", dpi=150)
-plt.show()
