@@ -38,5 +38,13 @@ I thought it will be handled by __radd__ but then I realised that first to go to
 1. 0.001 - More time taken to reach 0.01.For e.g., it took like 3.8k run.
 
 2. 0.05 - It takes less time to reach 0.01
+Value(Data=4.9574471689288115)
+Value(Data=0.07186321593340246)
+Value(Data=0.034982101982685906)
+Value(Data=0.022806786398219828)
+Value(Data=0.016807371137309738)
+Value(Data=0.013255046709052337)
+Value(Data=0.010913895064599614)
+66
 
-3. 1- It doesn't reaches the value(never). As this is a big change, the data produced is small and in the range (-1,1). So, updating by 1 will change the value significantly and changes the sign.
+3. 1- It doesn't reaches the value(never). This is because of overshooting. It moves from a better value to a worser one. It jumps past the minimum, so it will lose the property of reducing its value.
