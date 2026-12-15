@@ -52,3 +52,11 @@ Value(Data=0.010913895064599614)
 
 ## Pytorch
 Even in pytorch the gradients get accumulated on running backward twice which can be verified by 01_autograd.py program
+
+## Timing: my engine vs PyTorch (same 3→4→4→1 network)
+| | ms per step |
+| --- | --- |
+| My engine | 0.715|
+| PyTorch | 0.155 |
+
+Why PyTorch is faster: Because for every operation a new python object is created for every task but whereas in pytorch it is handled by matrices.

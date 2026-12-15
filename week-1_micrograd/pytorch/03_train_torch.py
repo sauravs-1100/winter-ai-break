@@ -1,0 +1,40 @@
+import torch
+from torch import nn,optim
+import time
+n=nn.Sequential(nn.Linear(3,4),
+                nn.Tanh(),
+                nn.Linear(4,4),
+                nn.Tanh(),
+                nn.Linear(4,1),
+                nn.Tanh()
+                )
+assert sum((p.numel() for p in n.parameters()))==41
+optimizer=optim.SGD(n.parameters(),lr=0.01)
+x=torch.tensor([
+  [2.0, 3.0, -1.0],
+  [3.0, -1.0, 0.5],
+  [0.5, 1.0, 1.0],
+  [1.0, 1.0, -1.0],
+])
+y=torch.tensor([1.0, -1.0, -1.0, 1.0],dtype=torch.float64)
+print(y)
+v=n(x)
+
+loss=((v.T-y)**2).sum()
+print(loss)
+optimizer.zero_grad()
+loss.backward()
+print(loss.item())
+no=0
+start=time.perf_counter()
+while loss.item()>0.01:
+    v=n(x)
+    optimizer.zero_grad()
+    loss=((v.T-y)**2).sum()
+    loss.backward()
+    optimizer.step()
+    # print(loss)
+    no+=1
+print(time.perf_counter()-start)
+print(no)
+print((v.T*y>0).all())
