@@ -48,3 +48,7 @@ Value(Data=0.010913895064599614)
 66
 
 3. 1- It doesn't reaches the value(never). This is because of overshooting. It moves from a better value to a worser one. It jumps past the minimum, so it will lose the property of reducing its value.
+
+
+## Pytorch
+Even in pytorch the gradients get accumulated on running backward twice which can be verified by 01_autograd.py program
