@@ -8,6 +8,7 @@ xs = [
 ]
 ys = [1.0, -1.0, -1.0, 1.0] # desired targets
 n=MLP(3,[4,4,1])
+assert len(n.parameters())==41
 yout=[n(x) for x in xs]
 loss=sum([(youti-Value(ysi))**2 for youti,ysi in zip(yout,ys)])
 print(loss)
@@ -23,3 +24,5 @@ while loss.data>0.01:
     if no%10==0:
         print(loss)
 print(no)
+for yout1,ys1 in zip(yout,ys):
+    assert (yout1*ys1).data>0
