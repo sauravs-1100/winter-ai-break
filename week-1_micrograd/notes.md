@@ -51,7 +51,7 @@ Value(Data=0.010913895064599614)
 
 
 ## Pytorch
-Even in pytorch the gradients get accumulated on running backward twice which can be verified by 02_autograd.py program. And the second backward is blocked because of the objects will be freed by python after accessing it.
+Even in pytorch the gradients get accumulated on running backward twice which can be verified by 02_autograd.py program. And the second backward is blocked because of the objects will be freed by pytorch after accessing it by backward. it does that to save memory as there will be billion of intermediate data which takes a lot of memory when occupied. So, pytorch intentionally frees that storage.
 
 ## Timing: my engine vs PyTorch (same 3→4→4→1 network)
 | | ms per step |

@@ -8,8 +8,8 @@ n=nn.Sequential(nn.Linear(3,4),
                 nn.Tanh(),
                 nn.Linear(4,1),
                 nn.Tanh()
-                )
-assert sum((p.numel() for p in n.parameters()))==41
+                ) #MLP(3,[4,4,1])
+assert sum((p.numel() for p in n.parameters()))==41 #len(n.parameters==41)
 optimizer=optim.SGD(n.parameters(),lr=0.01)
 x=torch.tensor([
   [2.0, 3.0, -1.0],
@@ -21,9 +21,9 @@ y=torch.tensor([1.0, -1.0, -1.0, 1.0],dtype=torch.float64)
 print(y)
 v=n(x)
 
-loss=((v.T-y)**2).sum()
+loss=((v.T-y)**2).sum() #sum(((v-y)**2 for v,y in xs,out))
 print(loss)
-optimizer.zero_grad()
+optimizer.zero_grad() #n.zero_grad()
 loss.backward()
 print(loss.item())
 no=0
