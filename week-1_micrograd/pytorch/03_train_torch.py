@@ -23,8 +23,8 @@ v=n(x)
 
 loss=((v.T-y)**2).sum() #sum(((v-y)**2 for v,y in xs,out))
 print(loss)
-optimizer.zero_grad() #n.zero_grad()
-loss.backward()
+optimizer.zero_grad() #n.zero_gradient()
+loss.backward() # same as train.py
 print(loss.item())
 no=0
 start=time.perf_counter()
@@ -33,7 +33,8 @@ while loss.item()>0.01:
     optimizer.zero_grad()
     loss=((v.T-y)**2).sum()
     loss.backward()
-    optimizer.step()
+    optimizer.step()        #for p in n.parameters():
+                                #p.data+= -0.1 * p.grad
     # print(loss)
     no+=1
 print(time.perf_counter()-start)
