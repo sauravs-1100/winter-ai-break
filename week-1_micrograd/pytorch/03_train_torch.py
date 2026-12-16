@@ -2,14 +2,14 @@ import torch
 from torch import nn,optim
 import time
 #It creates an MLP with input as 3 and the output as[4,4,1] with Tanh as the non linear function.
-n=nn.Sequential(nn.Linear(3,4),
-                nn.Tanh(),
-                nn.Linear(4,4),
-                nn.Tanh(),
-                nn.Linear(4,1),
-                nn.Tanh()
+n=nn.Sequential(nn.Linear(3,16),
+                nn.ReLU(),
+                nn.Linear(16,16),
+                nn.ReLU(),
+                nn.Linear(16,1),
+                nn.()
                 ) #MLP(3,[4,4,1])
-assert sum((p.numel() for p in n.parameters()))==41 #len(n.parameters==41)
+# assert sum((p.numel() for p in n.parameters()))==41 #len(n.parameters==41)
 optimizer=optim.SGD(n.parameters(),lr=0.01)
 x=torch.tensor([
   [2.0, 3.0, -1.0],
