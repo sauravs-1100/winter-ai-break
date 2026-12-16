@@ -1,6 +1,7 @@
 import torch
 from torch import nn,optim
 import time
+#It creates an MLP with input as 3 and the output as[4,4,1] with Tanh as the non linear function.
 n=nn.Sequential(nn.Linear(3,4),
                 nn.Tanh(),
                 nn.Linear(4,4),
@@ -37,4 +38,4 @@ while loss.item()>0.01:
     no+=1
 print(time.perf_counter()-start)
 print(no)
-print((v.T*y>0).all())
+assert (v.T*y>0).all()

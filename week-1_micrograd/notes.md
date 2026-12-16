@@ -51,7 +51,7 @@ Value(Data=0.010913895064599614)
 
 
 ## Pytorch
-Even in pytorch the gradients get accumulated on running backward twice which can be verified by 01_autograd.py program
+Even in pytorch the gradients get accumulated on running backward twice which can be verified by 02_autograd.py program. And the second backward is blocked because of the objects will be freed by python after accessing it.
 
 ## Timing: my engine vs PyTorch (same 3→4→4→1 network)
 | | ms per step |
