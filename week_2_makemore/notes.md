@@ -23,6 +23,6 @@ The neural network can be improved by adding extra neurons in both embedded and 
 
 
 # Qns
-1. Embedding is preferred over one_hot encoding because it produces the same result but the one_hot produces an intermediate tensor to operate on , so it takes more space than required. And also embedding is a simple and far easier method to use.
-2. Sometimes the model actually memorises the training set data and gives us a very less loss for the training dataset but when we train it with dev dataset it doesn't perform well on dev set.like tr loss=2.2232 and dev loss=2.3036
+1. Embedding is preferred over one_hot encoding because it produces the same result but the one_hot produces an intermediate tensor to operate on , so it takes more space than required. And also embedding is a simple and far easier method to use. And the primary reason is that one_hot objects are equally spaced and have no similarity between the letters. But in embedding they learn from the datasets and make the similar letters a similar vector. In this embedding it can even produce the words it didn't encounter like 'den' inspired from 'dan'
+2. Sometimes the model actually memorises the training set data and gives us a very less loss for the training dataset but when we evaluate it with dev dataset it doesn't perform well on dev set.like tr loss=2.2232 and dev loss=2.3036
 3. cross_entropty is preferred because it doesn't waste memory for storing the interemediate tensors. And also it handles the problem of the higher value in the logits causing inf value by subracting the maximum as it doesn't change the probability
