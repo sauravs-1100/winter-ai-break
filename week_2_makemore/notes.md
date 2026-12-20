@@ -27,7 +27,7 @@ It does not let the loss to come near 2.454. It will always stay above 2.454.
 |10|200|0.1|30000|2.4195|2.4460|
 |10|400|0.05|30000|2.2334|2.2987|
 |10|400|0.05|60000|2.2232|2.3036|
-The neural network can be improved by adding extra neurons in both embedded and hidden layer. And also increasing the steps with sufficient layer strength is also visible. But in the last case we observe some increasing difference. The embedding size was a bottleneck as it doesn't provide enough datas for the letters by providing less room to describe about it.But in our run it didn't produce much difference.
+The neural network can be improved by adding extra neurons in hidden layer. And also increasing the steps with sufficient layer strength is also visible. But in the last case we observe some increasing difference. But in our run it didn't produce much difference.Increasing the embedding size from 2 to 10 made little difference (2.455 vs 2.446).
 
 
 # Qns
