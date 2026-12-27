@@ -7,7 +7,7 @@ n=nn.Sequential(nn.Linear(3,16),
                 nn.Linear(16,16),
                 nn.ReLU(),
                 nn.Linear(16,1),
-                nn.()
+                nn.ReLU()
                 ) #MLP(3,[4,4,1])
 # assert sum((p.numel() for p in n.parameters()))==41 #len(n.parameters==41)
 optimizer=optim.SGD(n.parameters(),lr=0.01)
